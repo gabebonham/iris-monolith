@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
         destination: '/dashboard/general',
         permanent: true,
       },
+      {
+        source: '/',
+        destination: '/login',
+        permanent: true,
+      },
     ]
   },
   cacheComponents: true,
