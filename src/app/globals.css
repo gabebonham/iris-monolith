@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-geist-sans);
+
+  /* Base */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Surfaces */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Semantic */
+  --color-destructive: var(--destructive);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand */
+  --color-brand-mark: var(--brand-mark);
+  --color-brand-mark-foreground: var(--brand-mark-foreground);
+
+  /* Shift / Plantão */
+  --color-shift: var(--shift);
+  --color-shift-foreground: var(--shift-foreground);
+  --color-shift-muted: var(--shift-muted);
+  --color-shift-accent: var(--shift-accent);
+  --color-shift-accent-foreground: var(--shift-accent-foreground);
+  --color-shift-badge: var(--shift-badge);
+  --color-shift-badge-foreground: var(--shift-badge-foreground);
+
+  /* Tables & Switches */
+  --color-table-head: var(--table-head);
+  --color-switch-track: var(--switch-track);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root {
+  /* Base & Surfaces */
+  --background: oklch(0.978 0.011 158);
+  --foreground: oklch(0.24 0.04 162);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.04 162);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.04 162);
+
+  --border: oklch(0.9 0.018 156);
+  --input: oklch(0.9 0.018 156);
+  --ring: oklch(0.62 0.13 160);
+
+  /* Primary */
+  --primary: oklch(0.505 0.17 160);
+  --primary-foreground: oklch(0.985 0.008 160);
+  --primary-soft: oklch(0.94 0.04 158);
+
+  /* Secondary */
+  --secondary: oklch(0.955 0.02 155);
+  --secondary-foreground: oklch(0.36 0.07 160);
+
+  /* Muted */
+  --muted: oklch(0.955 0.012 155);
+  --muted-foreground: oklch(0.56 0.03 158);
+
+  /* Accent */
+  --accent: oklch(0.93 0.04 158);
+  --accent-foreground: oklch(0.42 0.14 160);
+
+  /* Semantic */
+  --success: oklch(0.5 0.11 185);
+  --success-soft: oklch(0.94 0.045 185);
+
+  --warning: oklch(0.57 0.13 67);
+  --warning-soft: oklch(0.955 0.055 82);
+
+  --danger: oklch(0.52 0.18 12);
+  --danger-soft: oklch(0.95 0.04 12);
+  --destructive: var(--danger);
+
+  /* Sidebar */
+  --sidebar: oklch(0.225 0.06 163);
+  --sidebar-foreground: oklch(0.965 0.015 160);
+  --sidebar-muted: oklch(0.73 0.04 158);
+  --sidebar-hover: oklch(0.29 0.065 163);
+
+  --sidebar-primary: oklch(0.72 0.14 158);
+  --sidebar-primary-foreground: oklch(0.2 0.05 163);
+
+  --sidebar-accent: oklch(0.85 0.09 156);
+  --sidebar-accent-foreground: oklch(0.28 0.08 163);
+
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.13 160);
+
+  /* Brand */
+  --brand-mark: oklch(0.89 0.07 156);
+  --brand-mark-foreground: oklch(0.44 0.15 160);
+
+  /* Shift / Plantão */
+  --shift: oklch(0.26 0.075 162);
+  --shift-foreground: oklch(0.975 0.012 160);
+  --shift-muted: oklch(0.81 0.04 158);
+
+  --shift-accent: oklch(0.855 0.1 156);
+  --shift-accent-foreground: oklch(0.29 0.09 163);
+
+  --shift-badge: oklch(0.44 0.1 160 / 48%);
+  --shift-badge-foreground: oklch(0.92 0.05 158);
+
+  /* Tables & Switches */
+  --table-head: oklch(0.947 0.018 156);
+  --switch-track: oklch(0.69 0.03 156);
+
+  /* Charts */
+  --chart-1: oklch(0.55 0.16 160);
+  --chart-2: oklch(0.62 0.11 185);
+  --chart-3: oklch(0.48 0.1 145);
+  --chart-4: oklch(0.74 0.14 85);
+  --chart-5: oklch(0.62 0.15 25);
+
+  /* Radius */
+  --radius: 0.625rem;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+  /* Base & Surfaces */
+  --background: oklch(0.17 0.04 162);
+  --foreground: oklch(0.96 0.015 160);
+
+  --card: oklch(0.22 0.045 162);
+  --card-foreground: oklch(0.96 0.015 160);
+
+  --popover: oklch(0.22 0.045 162);
+  --popover-foreground: oklch(0.96 0.015 160);
+
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.66 0.12 158);
+
+  /* Primary */
+  --primary: oklch(0.7 0.14 158);
+  --primary-foreground: oklch(0.18 0.05 162);
+  --primary-soft: oklch(0.28 0.06 162);
+
+  /* Secondary */
+  --secondary: oklch(0.28 0.045 162);
+  --secondary-foreground: oklch(0.93 0.02 160);
+
+  /* Muted */
+  --muted: oklch(0.27 0.04 162);
+  --muted-foreground: oklch(0.72 0.03 158);
+
+  /* Accent */
+  --accent: oklch(0.3 0.06 162);
+  --accent-foreground: oklch(0.94 0.03 160);
+
+  /* Semantic */
+  --success: oklch(0.74 0.11 185);
+  --success-soft: oklch(0.29 0.06 185);
+
+  --warning: oklch(0.78 0.13 80);
+  --warning-soft: oklch(0.31 0.07 75);
+
+  --danger: oklch(0.74 0.14 15);
+  --danger-soft: oklch(0.3 0.08 15);
+  --destructive: var(--danger);
+
+  /* Sidebar */
+  --sidebar: oklch(0.145 0.04 163);
+  --sidebar-foreground: oklch(0.96 0.015 160);
+  --sidebar-muted: oklch(0.7 0.04 158);
+  --sidebar-hover: oklch(0.23 0.05 163);
+
+  --sidebar-primary: oklch(0.7 0.13 158);
+  --sidebar-primary-foreground: oklch(0.16 0.05 162);
+
+  --sidebar-accent: oklch(0.35 0.08 162);
+  --sidebar-accent-foreground: oklch(0.94 0.03 160);
+
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.66 0.12 158);
+
+  /* Brand */
+  --brand-mark: oklch(0.34 0.08 162);
+  --brand-mark-foreground: oklch(0.85 0.09 158);
+
+  /* Shift / Plantão */
+  --shift: oklch(0.135 0.045 163);
+  --shift-foreground: oklch(0.975 0.012 160);
+  --shift-muted: oklch(0.72 0.03 158);
+
+  --shift-accent: oklch(0.75 0.12 158);
+  --shift-accent-foreground: oklch(0.17 0.05 163);
+
+  --shift-badge: oklch(0.35 0.08 162);
+  --shift-badge-foreground: oklch(0.92 0.05 158);
+
+  /* Tables & Switches */
+  --table-head: oklch(0.27 0.04 162);
+  --switch-track: oklch(0.4 0.03 156);
+
+  /* Charts */
+  --chart-1: oklch(0.7 0.14 158);
+  --chart-2: oklch(0.74 0.11 185);
+  --chart-3: oklch(0.62 0.1 145);
+  --chart-4: oklch(0.78 0.13 80);
+  --chart-5: oklch(0.74 0.14 15);
+}
+
+/* ========================================
+   BASE
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}

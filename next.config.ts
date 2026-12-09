@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/dashboard',
+        destination: '/dashboard/general',
+        permanent: true,
+      },
+    ]
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

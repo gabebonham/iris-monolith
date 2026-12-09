@@ -1,0 +1,62 @@
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Search } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area"
+import PatientCardComponent from "./PatientCardComponent";
+
+const items = [
+    { label: "Todos status", value: null },
+    { label: "Sem cobertura", value: "uncovered" },
+    { label: "Em atraso", value: "late" },
+    { label: "Em andamento", value: "ongoing" },
+    { label: "Programado", value: "programed" },
+]
+
+export function SelectStatus() {
+    return (
+        <Select items={items}>
+            <SelectTrigger className="w-full max-w-48 bg-white">
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    <SelectLabel>Status</SelectLabel>
+                    {items.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                        </SelectItem>
+                    ))}
+                </SelectGroup>
+            </SelectContent>
+        </Select>
+    )
+}
+
+export default function PatientsPageSearch() {
+    return (
+        <div className="space-y-4">
+            <div className="space-y-2">
+                <InputGroup className="bg-white">
+                    <InputGroupInput className="text-sm lg:text-sm " placeholder="Buscar por Paciente ou Bairro" />
+                    <InputGroupAddon align="inline-start">
+                        <Search className="size-3" />
+                    </InputGroupAddon>
+                </InputGroup>
+            </div>
+            <div>
+                <SelectStatus />
+            </div>
+            <div className="">
+                <ScrollArea className="rounded-xl">
+                    <div className="w-[278px] h-96 rounded-xl space-y-4">
+                        <PatientCardComponent />
+                        <PatientCardComponent />
+                        <PatientCardComponent />
+                        <PatientCardComponent />
+                        <PatientCardComponent />
+                    </div>
+                </ScrollArea>
+            </div>
+        </div>
+    )
+}
