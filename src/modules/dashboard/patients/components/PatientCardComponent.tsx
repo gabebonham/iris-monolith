@@ -6,8 +6,8 @@ import { ArrowRight, MapPin } from "lucide-react"
 
 export default function PatientCardComponent() {
     return (
-        <Card>
-            <div className="px-4  space-y-4">
+        <Card className="w-full h-min">
+            <div className="px-4 space-y-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <span className="box-content text-primary font-extrabold p-3 rounded-lg bg-shift-badge-foreground/50 ">MF</span>

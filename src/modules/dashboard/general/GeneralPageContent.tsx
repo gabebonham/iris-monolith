@@ -5,7 +5,7 @@ import ShiftMonitorComponent from "./components/ShiftMonitorComponent";
 
 export default function GeneralPageContent() {
     return (
-        <div className="py-8 px-5 space-y-6">
+        <div className="py-8 px-5 space-y-6 w-screen">
             <div>
                 <GeneralPresentationComponent />
             </div>
@@ -15,7 +15,7 @@ export default function GeneralPageContent() {
             <div>
                 <ScheduleCoverageComponent />
             </div>
-            <div>
+            <div className="w-full">
                 <ShiftMonitorComponent/>
             </div>
         </div>
