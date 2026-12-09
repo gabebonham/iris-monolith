@@ -12,10 +12,11 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-import { Blocks, Calendar, Clock, DollarSign, Home, Settings, Users } from "lucide-react";
+import { Blocks, Calendar, Clock, DollarSign, Home, LogOut, Settings, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { logout } from "../services/auth-service";
 
 const items = [
     {
@@ -26,7 +27,7 @@ const items = [
     },
     {
         title: "Escala",
-        url: "/dashboard/schedules",
+        url: "/dashboard/schedule",
         segment: "schedules",
         icon: Calendar,
     },
@@ -63,6 +64,11 @@ const items = [
 ];
 export function DashboardSidebarComponent({ clinicName, city }: { clinicName: string, city: string }) {
     const pathname = usePathname();
+    const router = useRouter()
+    const handleLogout = async () => {
+        await logout()
+        router.replace('/login')
+    }
     return (
         <Sidebar>
             <SidebarHeader>
@@ -92,12 +98,17 @@ export function DashboardSidebarComponent({ clinicName, city }: { clinicName: st
                 </SidebarGroup>
             </SidebarContent>
             <SidebarFooter>
-                <div className="p-4 space-y-2">
-                    <div className="flex items-center gap-2">
-                        <Home className="size-5" />
-                        <h1 className="font-bold">{clinicName}</h1>
+                <div className="flex items-center justify-between">
+                    <div className="p-4 space-y-2">
+                        <div className="flex items-center gap-2">
+                            <Home className="size-5" />
+                            <h1 className="font-bold">{clinicName}</h1>
+                        </div>
+                        <p className="text-xs text-sidebar-muted">Unidade {city}</p>
                     </div>
-                    <p className="text-xs text-sidebar-muted">Unidade {city}</p>
+                    <div className="px-5">
+                        <LogOut className="size-5" onClick={handleLogout} />
+                    </div>
                 </div>
             </SidebarFooter>
         </Sidebar>
