@@ -48,12 +48,31 @@ export default function PatientsPageSearch() {
             </div>
             <div className="">
                 <ScrollArea className="rounded-xl">
-                    <div className="w-[278px] h-96 rounded-xl space-y-4">
-                        <PatientCardComponent />
-                        <PatientCardComponent />
-                        <PatientCardComponent />
-                        <PatientCardComponent />
-                        <PatientCardComponent />
+                    <div className="px-4 w-full gap-4 h-96 rounded-xl space-y-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
+                        <div className="w-full flex justify-center">
+                            <PatientCardComponent />
+                        </div>
                     </div>
                 </ScrollArea>
             </div>

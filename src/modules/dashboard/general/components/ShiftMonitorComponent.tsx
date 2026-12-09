@@ -142,7 +142,7 @@ export function SelectStatus() {
 
 export default function ShiftMonitorComponent() {
     return (
-        <Card className="pt-4 pb-6">
+        <Card className="pt-4 pb-6 w-full">
             <div className="space-y-2 px-4">
                 <div className="flex items-center justify-between">
                     <h1 className="text-xl font-extrabold">Monitor de plantões</h1>
@@ -157,8 +157,8 @@ export default function ShiftMonitorComponent() {
                 </Button>
             </div>
             <div>
-                <ScrollArea>
-                    <div className="w-[278px] h-72">
+                <ScrollArea >
+                    <div className="h-72">
                         <ShiftMonitorTable />
                     </div>
                 </ScrollArea>

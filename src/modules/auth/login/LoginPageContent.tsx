@@ -26,13 +26,13 @@ export default function LoginPageContent() {
   },[state.success, router])
 
   return (
-    <div className="px-6 py-6 lg:flex lg:items-stretch h-full ">
+    <div className="px-6 py-6 lg:flex lg:items-stretch h-full">
       <div className="w-full flex flex-col items-center justify-center lg:w-1/2">
         <div className="flex items-center gap-2">
           <Image alt="Iris logo" src={'/assets/iris-logo.png'} width={128} height={128} className="size-6 lg:size-10" />
           <h1 className="text-lg font-semibold">Iris</h1>
         </div>
-        <form action={formAction} className="lg:w-3/5">
+        <form action={formAction} className="lg:w-3/5  w-full">
           <div className="flex flex-col gap-4 w-full py-12">
             <div className="space-y-2">
               <Lock className="size-4 box-content p-2 bg-primary/20 text-primary rounded-md" />
