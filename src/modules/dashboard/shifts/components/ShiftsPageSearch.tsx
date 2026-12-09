@@ -146,7 +146,7 @@ export default function ShiftsPageSearch() {
             </div>
             <div className="rounded-xl border border-card-foreground/15">
                 <ScrollArea className="rounded-xl">
-                    <div className="w-[278px] h-72 rounded-xl">
+                    <div className="h-72 rounded-xl">
                         <ScheduleTable />
                     </div>
                 </ScrollArea>

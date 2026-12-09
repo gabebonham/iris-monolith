@@ -18,7 +18,7 @@ export default function RegisterPageContent() {
           <Image alt="Iris logo" src={'/assets/iris-logo.png'} width={128} height={128} className="size-6 lg:size-10" />
           <h1 className="text-lg font-semibold">Iris</h1>
         </div>
-        <div className="lg:w-3/5">
+        <div className="lg:w-3/5 w-full">
           <div className="flex flex-col gap-4 w-full py-12">
             <div className="space-y-2">
               <User className="size-4 box-content p-2 bg-primary/20 text-primary rounded-md" />
@@ -32,7 +32,7 @@ export default function RegisterPageContent() {
               <div className="space-y-2">
                 <div>
                   <Field>
-                    <Label htmlFor="name " className="text-xs font-bold lg:text-sm">Nome</Label>
+                    <Label htmlFor="name" className="text-xs font-bold lg:text-sm">Nome</Label>
                     <Input id="name" name="name" className="text-sm" />
                   </Field>
                 </div>
@@ -56,21 +56,21 @@ export default function RegisterPageContent() {
                         <Lock className="size-3" />
                       </InputGroupAddon>
                       <InputGroupAddon align="inline-end">
-                        {showPassword ? <Eye onClick={() => setShowPassword(false)} /> : <EyeClosed onClick={() => setShowPassword(true)} />}
+                        {showPassword ? <Eye className="cursor-pointer" onClick={() => setShowPassword(false)} /> : <EyeClosed className="cursor-pointer" onClick={() => setShowPassword(true)} />}
                       </InputGroupAddon>
                     </InputGroup>
                   </Field>
                 </div>
                 <div>
                   <Field>
-                    <FieldLabel htmlFor="password" className="text-xs font-bold lg:text-sm">Confirmar Senha</FieldLabel>
+                    <FieldLabel htmlFor="confirmPassword" className="text-xs font-bold lg:text-sm">Confirmar Senha</FieldLabel>
                     <InputGroup>
                       <InputGroupInput type={showConfirmPassword ? 'text' : 'password'} id="confirmPassword" name="confirmPassword" className="text-sm" />
                       <InputGroupAddon align="inline-start">
                         <Lock className="size-3" />
                       </InputGroupAddon>
                       <InputGroupAddon align="inline-end">
-                        {showConfirmPassword ? <Eye onClick={() => setShowConfirmPassword(false)} /> : <EyeClosed onClick={() => setShowConfirmPassword(true)} />}
+                        {showConfirmPassword ? <Eye className="cursor-pointer" onClick={() => setShowConfirmPassword(false)} /> : <EyeClosed className="cursor-pointer" onClick={() => setShowConfirmPassword(true)} />}
                       </InputGroupAddon>
                     </InputGroup>
                   </Field>

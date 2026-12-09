@@ -24,7 +24,7 @@ export default function ForgotPasswordPageContent() {
           <Image alt="Iris logo" src={'/assets/iris-logo.png'} width={128} height={128} className="size-6 lg:size-10" />
           <h1 className="text-lg font-semibold">Iris</h1>
         </div>
-        <div className="lg:w-3/5">
+        <div className="lg:w-3/5 w-full">
           {selectSection(section)}
         </div>
       </div>
@@ -32,6 +32,5 @@ export default function ForgotPasswordPageContent() {
         <Image alt="Home admin preview" src={'/assets/auth-details.png'} className="h-auto w-auto" width={680} height={680} />
       </div>
     </div>
-
   );
 }

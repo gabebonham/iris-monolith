@@ -3,7 +3,7 @@ import PatientsPresentationComponent from "./components/PatientsPresentationComp
 
 export default function PatientsPageContent({ clinicName, city }: { clinicName: string, city: string }){
     return (
-        <div className="py-8 px-5 space-y-6">
+        <div className="py-8 px-5 space-y-6 w-screen">
             <div>
                 <PatientsPresentationComponent city={city} clinicName={clinicName}/>
             </div>
