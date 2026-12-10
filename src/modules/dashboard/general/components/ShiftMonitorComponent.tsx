@@ -143,18 +143,21 @@ export function SelectStatus() {
 export default function ShiftMonitorComponent() {
     return (
         <Card className="pt-4 pb-6 w-full">
-            <div className="space-y-2 px-4">
-                <div className="flex items-center justify-between">
-                    <h1 className="text-xl font-extrabold">Monitor de plantões</h1>
+            <div className="flex flex-col gap-4 md:flex-row w-full md:justify-between">
+                <div className="space-y-2 px-4">
+                    <div className="flex items-center justify-between">
+                        <h1 className="text-xl font-extrabold">Monitor de plantões</h1>
+                    </div>
+                    <p className="text-xs text-muted-foreground w-2/3 md:w-full">Acompanhe o registro de ponto e a situação de cada plantão.</p>
                 </div>
-                <p className="text-xs text-muted-foreground w-2/3">Acompanhe o registro de ponto e a situação de cada plantão.</p>
-            </div>
-            <div className="flex items-center gap-2 px-4">
-                <SelectStatus />
-                <Button className='bg-shift-badge-foreground/50 text-primary flex items-center gap-2'>
-                    <span className="text-xs font-semibold">Ver todos</span>
-                    <ArrowRight />
-                </Button>
+                <div className="flex items-center gap-2 px-4">
+                    <SelectStatus />
+                    <Button className='bg-shift-badge-foreground/50 text-primary flex items-center gap-2'>
+                        <span className="text-xs font-semibold">Ver todos</span>
+                        <ArrowRight />
+                    </Button>
+                </div>
+
             </div>
             <div>
                 <ScrollArea >

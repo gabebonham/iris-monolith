@@ -1,6 +1,6 @@
 'use client'
 import { useSidebar } from "@/components/ui/sidebar";
-import { Bell, EllipsisVertical, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import Image from "next/image";
 import NotificationDropDownComponent from "./NotificationDropDownComponent";
 

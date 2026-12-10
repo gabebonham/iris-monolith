@@ -47,7 +47,7 @@ export default function LoginPageContent() {
                   <Field>
                     <FieldLabel htmlFor="email" className="text-xs font-bold lg:text-sm">Email</FieldLabel>
                     <InputGroup >
-                      <InputGroupInput id="email" name="email" className="text-sm lg:text-sm " />
+                      <InputGroupInput id="email" name="email" className="text-sm" />
                       <InputGroupAddon align="inline-start">
                         <Mail className="size-3" />
                       </InputGroupAddon>
@@ -75,10 +75,10 @@ export default function LoginPageContent() {
             </div>
             <div className="h-full">
               {pending ?
-                <div className="w-full h-full flex items-center justify-center pt-2">
-                  <div className="spinner !w-6 !h-6"></div>
+                <div className="w-full h-full flex items-center justify-center pt-4">
+                  <div className="spinner !w-5 !h-5"></div>
                 </div> :
-                <Button type="submit" className={'py-5 w-full'} disabled={pending}>
+                <Button type="submit" className={'py-5 w-full cursor-pointer'} disabled={pending}>
                   <span>Entrar</span>
                   <ArrowRight />
                 </Button>
