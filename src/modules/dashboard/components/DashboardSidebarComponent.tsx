@@ -57,7 +57,7 @@ const items = [
     },
     {
         title: "Configurações",
-        url: "/dashboard/settings",
+        url: "/dashboard/configurations",
         segment: "settings",
         icon: Settings,
     },

@@ -15,8 +15,8 @@ export default function RegisterPageContent() {
     <div className="px-6 py-6 lg:flex lg:items-stretch h-full ">
       <div className="w-full flex flex-col items-center justify-center  lg:w-1/2 ">
         <div className="flex items-center gap-2">
-          <Image alt="Iris logo" src={'/assets/iris-logo.png'} width={128} height={128} className="size-6 lg:size-10" />
-          <h1 className="text-lg font-semibold">Iris</h1>
+          <Image alt="Iris logo" src={'/assets/iris-dark.png'} width={128} height={128} className="h-auto w-24" />
+
         </div>
         <div className="lg:w-3/5 w-full">
           <div className="flex flex-col gap-4 w-full py-12">
