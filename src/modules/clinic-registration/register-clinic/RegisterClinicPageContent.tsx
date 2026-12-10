@@ -4,9 +4,8 @@ import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowRight, Building, Home, Lock, Mail } from "lucide-react";
+import { Building, Home, Mail } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 
 export default function RegisterClinicPageContent() {
   const items = [

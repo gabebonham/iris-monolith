@@ -4,6 +4,6 @@ import { getClinic } from "@/src/modules/dashboard/services/clinics-service";
 export default async function DashboardPaymentsPage() {
     const clinic = await getClinic('123')
     return (
-        <PaymentsPageContent city={clinic.city} clinicName={clinic.name}/>
+        <PaymentsPageContent city={clinic.city} clinicName={clinic.name} />
     )
 }
