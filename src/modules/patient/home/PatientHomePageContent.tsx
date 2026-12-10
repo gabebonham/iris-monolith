@@ -3,6 +3,7 @@ import PatientHomePresentation from "./components/PatientHomePresentation";
 import NextAppointmentCard from "./components/NextAppointmentCard";
 import MissingSignaturesCard from "./components/MissingSignaturesCard";
 import WhosComingComponent from "./components/WhosComingComponent";
+import { Suspense } from "react";
 
 export default function PatientHomePageContent({ user }: { user: User }) {
     return (
@@ -14,10 +15,12 @@ export default function PatientHomePageContent({ user }: { user: User }) {
                 <NextAppointmentCard />
             </div>
             <div>
-                <MissingSignaturesCard/>
+                <MissingSignaturesCard />
             </div>
             <div>
-                <WhosComingComponent/>
+                <Suspense fallback={<div className="spinner"></div>}>
+                    <WhosComingComponent />
+                </Suspense>
             </div>
         </div>
     )

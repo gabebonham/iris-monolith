@@ -2,9 +2,22 @@
 import { Card } from "@/components/ui/card";
 import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function WhosComingCard() {
-    const date = new Date()
+    const [date, setDate] = useState<Date | null>(null);
+
+    useEffect(() => {
+        setDate(new Date());
+    }, []);
+
+    if (!date) {
+        return (
+            <div className="animate-pulse">
+                Carregando...
+            </div>
+        );
+    }
     const currentDate = date.getDate()
     const currentMonth = date.toLocaleDateString("pt-BR", { month: 'short' })
     return (

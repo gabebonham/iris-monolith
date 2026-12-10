@@ -4,9 +4,22 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, FilePen, MapPin } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function ApointmentDoneAgendaCard() {
-    const date = new Date()
+    const [date, setDate] = useState<Date | null>(null);
+
+    useEffect(() => {
+        setDate(new Date());
+    }, []);
+
+    if (!date) {
+        return (
+            <div className="animate-pulse">
+                Carregando...
+            </div>
+        );
+    }
     const currentDate = date.getDate()
     const currentMonthShort = date.toLocaleDateString("pt-BR", { month: 'short' })
     const currentWeekDayLong = date.toLocaleDateString("pt-BR", { weekday: 'long' })

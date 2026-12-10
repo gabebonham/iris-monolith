@@ -1,5 +1,6 @@
 import PatientAgendaPresentation from "./components/PatientAgendaPresentation";
 import PatientAgendaMenuComponent from "./components/PatientAgendaMenuComponent";
+import { Suspense } from "react";
 
 export default function PatientAgendaPageContent() {
     return (
@@ -8,7 +9,9 @@ export default function PatientAgendaPageContent() {
                 <PatientAgendaPresentation />
             </div>
             <div>
-                <PatientAgendaMenuComponent />
+                <Suspense fallback={<div className="spinner"></div>}>
+                    <PatientAgendaMenuComponent />
+                </Suspense>
             </div>
         </div>
     )
