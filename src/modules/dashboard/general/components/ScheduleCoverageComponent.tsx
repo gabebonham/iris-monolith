@@ -7,7 +7,7 @@ import Link from "next/link"
 
 export default function ScheduleCoverageComponent() {
     return (
-        <Card className="p-4 pb-6">
+        <Card className="p-4 pb-6 lg:h-full">
             <div className="space-y-2">
                 <div className="flex items-center justify-between">
                     <h1 className="text-xl font-extrabold">Cobertura da Escala</h1>
@@ -41,7 +41,7 @@ export default function ScheduleCoverageComponent() {
                     <Progress value={40} className='bg-primary rounded-full' />
                 </div>
             </div>
-            <div className="flex justify-start">
+            <div className="flex justify-start pt-2">
                 <Link href={'/dashboard/schedule'} className="flex items-center gap-2 text-primary">
                     <span className="text-xs font-semibold">Ver escala completa</span>
                     <ArrowRight className="size-4"/>
