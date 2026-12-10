@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+'use client'
 import { Card } from "@/components/ui/card";
 import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";

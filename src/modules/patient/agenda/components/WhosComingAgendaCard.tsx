@@ -1,3 +1,4 @@
+'use client'
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
