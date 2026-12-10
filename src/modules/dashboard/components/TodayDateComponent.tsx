@@ -1,23 +1,27 @@
 "use client"
 import { useEffect, useState } from "react"
 
-export default function TodayDateComponent({ upperCase = false, weekDay = false }: { upperCase?: boolean, weekDay?: boolean }) {
+export default function TodayDateComponent(
+    { upperCase = false, applyWeekDay = false, applyYear = false }: 
+    { upperCase?: boolean, applyWeekDay?: boolean, applyYear?: boolean }
+) {
     const [today, setToday] = useState("")
 
     useEffect(() => {
         const date = new Date()
-        let options = {}
-        if (weekDay) {
+        let options: any = {
+            day: "2-digit",
+            month: "long",
+        }
+        if (applyWeekDay) {
             options = {
+                ...options,
                 weekday: "long",
-                day: "2-digit",
-                month: "long",
-                year: "numeric",
             }
-        } else {
+        } 
+        if (applyYear) {
             options = {
-                day: "2-digit",
-                month: "long",
+                ...options,
                 year: "numeric",
             }
         }
@@ -25,9 +29,9 @@ export default function TodayDateComponent({ upperCase = false, weekDay = false 
         let formatted = date.toLocaleDateString("pt-BR", options)
 
         if (upperCase) {
-            formatted.toUpperCase()
+            formatted = formatted.toUpperCase()
         }
-        
+
         setToday(formatted)
     }, [])
 

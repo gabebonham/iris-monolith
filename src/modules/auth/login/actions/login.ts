@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers'
 import { generateToken } from '@/lib/jwt'
 import { loginSchema } from '../../schemas/login-schema'
-import { USER_MOCK } from '@/src/mocks/user-mock'
+import { ADMIN_USER_MOCK, PATIENT_USER_MOCK, PROFESSIONAL_USER_MOCK } from '@/src/mocks/user-mock'
 
 export async function loginAction(
     prevState: { success: boolean; error?: string },
@@ -24,8 +24,23 @@ export async function loginAction(
 
     const { email, password } = validation.data
 
-    const user = USER_MOCK
-
+    let user = null
+    if (email.includes('admin')) {
+        user = ADMIN_USER_MOCK
+    } else if (email.includes('patient')) {
+        user = PATIENT_USER_MOCK
+    } else if (email.includes('professisonal')) {
+        user = PROFESSIONAL_USER_MOCK
+    } else {
+        return {
+            success: false
+        }
+    }
+    if (!user) {
+        return {
+            success: false
+        }
+    }
     // Simulação de autenticação
     const token = await generateToken({
         userId: user.id,
