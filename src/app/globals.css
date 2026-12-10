@@ -4,6 +4,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+    --text-xs: 0.625rem; /* 10px */
+}
 @theme inline {
   /* Typography */
   --font-sans: var(--font-manrope);

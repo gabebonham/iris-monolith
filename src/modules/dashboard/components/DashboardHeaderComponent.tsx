@@ -14,7 +14,7 @@ export default function DashboardHeaderComponent() {
         <div className="flex items-center gap-2">
             <Image alt="Iris logo" src={'/assets/iris-dark.png'} width={128} height={128} className="h-auto w-16" />
         </div>
-        <div>
+        <div className="flex items-center">
             <NotificationDropDownComponent />
         </div>
     </header>

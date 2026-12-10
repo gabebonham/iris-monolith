@@ -12,7 +12,6 @@ export default function NotificationDropDownComponent() {
                 <Button className='w-fit py-0 my-0 h-min px-0 bg-transparent'>
                     <Bell className="size-4 cursor-pointer border border-brand-mark-foreground/30 text-brand-mark-foreground rounded-md box-content p-1.5" />
                 </Button>}>
-                Open Popover
             </PopoverTrigger>
             <PopoverContent className={'rounded-xl px-0'}>
                 <PopoverHeader className="px-4 flex-row items-center justify-between">
