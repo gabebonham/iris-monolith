@@ -9,7 +9,7 @@ export default function EditNotificationsSection() {
             <div className="flex items-center gap-4 ">
                 <h2 className="font-extrabold text-xl">Avisos de Operação</h2>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-4 md:w-2/5">
                 <div className="space-y-6">
                     <div className="flex items-center ">
                         <div className="w-2/3 space-y-2">

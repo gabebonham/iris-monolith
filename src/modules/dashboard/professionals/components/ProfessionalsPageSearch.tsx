@@ -35,7 +35,7 @@ export default function ProfessionalsPageSearch() {
     return (
         <div className="space-y-4">
             <div className="space-y-2">
-                <InputGroup className="bg-white">
+                <InputGroup className="bg-white lg:w-2/6">
                     <InputGroupInput className="text-sm lg:text-sm " placeholder="Buscar por Paciente ou Bairro" />
                     <InputGroupAddon align="inline-start">
                         <Search className="size-3" />
