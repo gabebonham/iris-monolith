@@ -8,7 +8,7 @@ const plantoes = [
 ]
 export default function SchedulePageContent({ clinicName, city }: { clinicName: string, city: string }) {
     return (
-        <div className="py-8 px-5 space-y-6 w-screen">
+        <div className="lg:px-8 px-5 space-y-6 w-screen lg:w-auto ">
             <SchedulePagePresentation city={city} clinicName={clinicName} />
             <AgendaComponent plantoes={plantoes} hoje="2026-07-07" />
         </div>

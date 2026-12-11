@@ -134,8 +134,8 @@ export default function ShiftsPageSearch() {
     return (
         <div className="space-y-4">
             <div className="space-y-2">
-                <InputGroup className="bg-white">
-                    <InputGroupInput className="text-sm lg:text-sm " placeholder="Buscar por Paciente ou Profissional" />
+                <InputGroup className="bg-white lg:w-2/6">
+                    <InputGroupInput className="text-sm lg:text-sm" placeholder="Buscar por Paciente ou Profissional" />
                     <InputGroupAddon align="inline-start">
                         <Search className="size-3" />
                     </InputGroupAddon>

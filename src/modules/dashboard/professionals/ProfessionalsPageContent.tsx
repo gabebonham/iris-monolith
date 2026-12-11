@@ -3,7 +3,7 @@ import ProfessionalsPresentationComponent from "./components/ProfessionalsPresen
 
 export default function ProfessionalsPageContent({ clinicName, city }: { clinicName: string, city: string }){
     return (
-        <div className="py-8 px-5 space-y-6 w-screen">
+        <div className="px-5 lg:px-8 space-y-6 w-screen md:w-auto">
             <div>
                 <ProfessionalsPresentationComponent city={city} clinicName={clinicName}/>
             </div>

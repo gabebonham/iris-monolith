@@ -20,7 +20,7 @@ export default function EditProfileSection({ user }: { user: User }) {
             <div className="py-6">
                 <Separator />
             </div>
-            <div>
+            <div className="md:w-2/5">
                 <form action="">
                     <div className="space-y-2">
                         <div>

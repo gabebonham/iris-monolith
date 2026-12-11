@@ -3,7 +3,7 @@ import PaymentsPresentationComponent from "./components/PaymentsPresentationComp
 
 export default function PaymentsPageContent({ clinicName, city }: { clinicName: string, city: string }) {
     return (
-        <div className="py-8 px-5 space-y-6 w-screen">
+        <div className="lg:px-8 px-5 space-y-6 w-screen md:w-auto">
             <div>
                 <PaymentsPresentationComponent city={city} clinicName={clinicName} />
             </div>

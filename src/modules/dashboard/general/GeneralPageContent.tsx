@@ -5,7 +5,7 @@ import ShiftMonitorComponent from "./components/ShiftMonitorComponent";
 
 export default function GeneralPageContent() {
     return (
-        <div className="py-8 px-5 lg:px-8 space-y-6 w-screen lg:w-full">
+        <div className=" px-5 lg:px-8 space-y-6 w-screen lg:w-full">
             <div>
                 <GeneralPresentationComponent />
             </div>

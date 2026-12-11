@@ -18,7 +18,7 @@ export default function GeneralPresentationComponent() {
                     </h1>
                 </div>
                 <div>
-                    <p className="text-xs text-muted-foreground">Acompanhe a cobertura da escala, os plantões e as pendências da clínica.</p>
+                    <p className="text-sm text-muted-foreground">Acompanhe a cobertura da escala, os plantões e as pendências da clínica.</p>
                 </div>
             </div>
             <div className="md:flex md:items-center ">

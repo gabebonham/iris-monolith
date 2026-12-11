@@ -25,7 +25,7 @@ export default async function DashboardLayout({
             />
             <div className="flex-1">
                 <DashboardHeaderComponent />
-                <div className="pt-12">
+                <div className="pt-8">
                 {children}
                 </div>
             </div>
