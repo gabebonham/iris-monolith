@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-homecare}
+      POSTGRES_USER: ${POSTGRES_USER:-homecare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homecare_dev}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Executado apenas na primeira inicialização (volume vazio)
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      # -h 127.0.0.1: só fica healthy depois que o init termina
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # # Fork compatível com MinIO (mesma API S3 e mesmas variáveis MINIO_*)
+  # minio:
+  #   image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+  #   restart: unless-stopped
+  #   command: server /data --console-address ":9001"
+  #   environment:
+  #     MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+  #     MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin_dev}
+  #   ports:
+  #     - "127.0.0.1:9000:9000"
+  #     - "127.0.0.1:9001:9001"
+  #   volumes:
+  #     - minio_data:/data
+  #   healthcheck:
+  #     test: ["CMD", "silo", "healthcheck", "ready"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 10
+
+  # # Cria o bucket privado e encerra
+  # minio-init:
+  #   image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+  #   depends_on:
+  #     minio:
+  #       condition: service_healthy
+  #   environment:
+  #     MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+  #     MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin_dev}
+  #     MINIO_BUCKET: ${MINIO_BUCKET:-homecare}
+  #   entrypoint: ["/bin/sh", "-c"]
+  #   command:
+  #     - >
+  #       mcli alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" &&
+  #       mcli mb --ignore-existing "local/$$MINIO_BUCKET"
+
+volumes:
+  postgres_data:
+  # minio_data:

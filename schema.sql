@@ -36,11 +36,15 @@ $$ LANGUAGE plpgsql;
 CREATE TABLE clinics (
     id                              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     name                            text NOT NULL,
+    city                            text NOT NULL,
+    uf                              text NOT NULL,
+    email                           text NOT NULL,
     document_number                 text UNIQUE,
     timezone                        text NOT NULL DEFAULT 'America/Sao_Paulo',
     default_late_tolerance_minutes  integer NOT NULL DEFAULT 10 CHECK (default_late_tolerance_minutes >= 0),
     created_at                      timestamptz NOT NULL DEFAULT now(),
-    updated_at                      timestamptz NOT NULL DEFAULT now()
+    updated_at                      timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (email)
 );
 
 -- ---------------------------------------------------------------------
@@ -59,14 +63,25 @@ CREATE TABLE users (
     UNIQUE (clinic_id, email)
 );
 
+-- ---------------------------------------------------------------------
+-- UPDATE PASSOWRD CODE
+-- ---------------------------------------------------------------------
+CREATE TABLE password_reset_codes (
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id         uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    code_hash       text NOT NULL,
+    attempts        smallint NOT NULL DEFAULT 0,
+    valid_until     timestamptz NOT NULL,
+    created_at      timestamptz NOT NULL DEFAULT now()
+);
+
 -- Examples: owner, scheduler, nurse, nursing_technician, caregiver, family
 CREATE TABLE roles (
     id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    clinic_id   uuid NOT NULL REFERENCES clinics(id),
     code        text NOT NULL,
     name        text NOT NULL,
     is_system   boolean NOT NULL DEFAULT false,
-    UNIQUE (clinic_id, code)
+    UNIQUE (code)
 );
 
 -- Examples: schedule.manage, shift.view_values, evolution.view_all,
@@ -541,3 +556,17 @@ BEGIN
              FOR EACH ROW EXECUTE FUNCTION set_updated_at()', t);
     END LOOP;
 END $$;
+
+-- ---------------------------------------------------------------------
+-- ---------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------
+-- INITAL INSERTS
+-- ---------------------------------------------------------------------
+INSERT INTO roles (code, name, is_system)
+VALUES
+    ('admin',          'Administrador',        true),
+    ('professional',   'Profissional',         true),
+    ('patient',        'Paciente',             true),
+    ('patient_family', 'Familiar do paciente', true)
+ON CONFLICT (code) DO NOTHING;

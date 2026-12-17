@@ -3,13 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 function getRoleHome(roles: string[]): string {
     switch (roles[0]) {
-        case "PATIENT":
+        case "patient":
             return "/patient/home";
 
-        case "PROFESSIONAL":
+        case "professional":
             return "/professional/home";
 
-        case "ADMIN":
+        case "admin":
             return "/dashboard/general";
 
         default:
@@ -69,9 +69,9 @@ export async function proxy(request: NextRequest) {
     // Verificação de permissões
     if (user && isProtectedRoute) {
         const hasAccess =
-            (user.roles.includes("ADMIN") && pathname.startsWith("/dashboard")) ||
-            (user.roles.includes("PATIENT") && pathname.startsWith("/patient")) ||
-            (user.roles.includes("PROFESSIONAL") && pathname.startsWith("/professional"));
+            (user.roles.includes("admin") && pathname.startsWith("/dashboard")) ||
+            (user.roles.includes("patient") && pathname.startsWith("/patient")) ||
+            (user.roles.includes("professional") && pathname.startsWith("/professional"));
 
         if (!hasAccess) {
             return NextResponse.redirect(

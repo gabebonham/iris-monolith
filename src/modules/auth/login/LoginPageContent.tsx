@@ -6,8 +6,9 @@ import { ArrowRight, Eye, EyeClosed, Lock, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
-import { loginAction } from "./actions/login";
+import { loginAction } from "../actions/login";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export default function LoginPageContent() {
   const router = useRouter();
@@ -18,12 +19,13 @@ export default function LoginPageContent() {
     loginAction,
     { success: false }
   )
-
-  useEffect(()=>{
+  useEffect(() => {
     if (state.success) {
       router.replace('/dashboard/general')
+    } else if (state.message) {
+      toast.error(state.message)
     }
-  },[state.success, router])
+  }, [state, router])
 
   return (
     <div className="px-6 py-6 lg:flex lg:items-stretch h-full">
@@ -91,7 +93,7 @@ export default function LoginPageContent() {
         </form>
       </div>
       <div className="w-1/2 hidden lg:flex justify-center flex-1  ">
-        <Image alt="Home admin preview" src={'/assets/auth-details.png'} className="h-auto w-auto" width={680} height={680} />
+        <Image alt="Home admin preview" src={'/assets/auth-details.jpeg'} className="h-auto w-auto rounded-4xl" width={680} height={680} />
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export default function ForgotPasswordPageContent() {
         </div>
       </div>
       <div className="w-1/2 hidden lg:flex justify-center flex-1  ">
-        <Image alt="Home admin preview" src={'/assets/auth-details.png'} className="h-auto w-auto" width={680} height={680} />
+        <Image alt="Home admin preview" src={'/assets/auth-details.jpeg'} className="h-auto w-auto rounded-4xl" width={680} height={680} />
       </div>
     </div>
   );

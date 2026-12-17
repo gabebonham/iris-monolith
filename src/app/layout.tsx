@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Manrope } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -20,7 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${geist.variable} h-screen antialiased`}
     >
-      <body className="min-h-full flex flex-col h-full">{children}</body>
+      <body className="min-h-full flex flex-col h-full">
+        {children}
+        <Toaster />
+      </body>
+
     </html>
   );
 }

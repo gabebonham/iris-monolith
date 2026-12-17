@@ -27,6 +27,6 @@ export async function generateToken({
         .setProtectedHeader({ alg: 'HS256' })
         .setSubject(userId)
         .setIssuedAt()
-        .setExpirationTime('15m')
+        .setExpirationTime('24h')
         .sign(secretKey)
 }

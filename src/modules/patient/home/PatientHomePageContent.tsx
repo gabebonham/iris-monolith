@@ -7,7 +7,7 @@ import { Suspense } from "react";
 
 export default function PatientHomePageContent({ user }: { user: User }) {
     return (
-        <div className="py-20 px-5 space-y-6 w-screen">
+        <div className="py-20 px-4 space-y-6 w-screen">
             <div>
                 <PatientHomePresentation user={user} />
             </div>

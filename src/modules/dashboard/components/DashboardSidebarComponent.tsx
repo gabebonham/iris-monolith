@@ -107,7 +107,7 @@ export function DashboardSidebarComponent({ clinicName, city }: { clinicName: st
                         <p className="text-xs text-sidebar-muted">Unidade {city}</p>
                     </div>
                     <div className="px-5">
-                        <LogOut className="size-5" onClick={handleLogout} />
+                        <LogOut className="size-5 cursor-pointer" onClick={handleLogout} />
                     </div>
                 </div>
             </SidebarFooter>
