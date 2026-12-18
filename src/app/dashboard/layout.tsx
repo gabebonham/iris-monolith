@@ -2,7 +2,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { getCurrentUser } from "@/lib/get-current-user";
 import { DashboardSidebarComponent } from "@/src/modules/dashboard/components/DashboardSidebarComponent";
 import DashboardHeaderComponent from "@/src/modules/dashboard/components/DashboardHeaderComponent";
-import { getClinic } from "@/src/modules/dashboard/services/clinics-service";
+import { CLINIC_MOCK } from "@/src/mocks/clinic-mock";
 
 export const instant = false;
 
@@ -16,7 +16,9 @@ export default async function DashboardLayout({
     if (!tokenPayload) {
         return <div>error</div>
     }
-    const clinic = getClinic(tokenPayload.clinicId)
+    
+    const clinic = CLINIC_MOCK
+
     return (
         <SidebarProvider>
             <DashboardSidebarComponent

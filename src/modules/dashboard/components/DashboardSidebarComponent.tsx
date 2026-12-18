@@ -11,12 +11,12 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { logout } from "@/src/services/auth-service";
 
 import { Blocks, Calendar, Clock, DollarSign, Home, LogOut, Settings, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { logout } from "../services/auth-service";
 
 const items = [
     {

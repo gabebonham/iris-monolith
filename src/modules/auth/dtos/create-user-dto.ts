@@ -3,4 +3,5 @@ export type CreateUserDto = {
     name: string;
     password: string;
     clinicId: string;
+    phone?: string;
 };

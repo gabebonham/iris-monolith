@@ -1,9 +1,11 @@
-import { findRoleByUserId } from "../../../repositories/roles-repository";
-import { createUser, findUserByEmail } from "../../../repositories/users-repository";
-import { CreateUserDto } from "../dtos/create-user-dto";
-import { LoginDto } from "../schemas/login-schema";
-import { generateToken } from "./jwt-service";
+'use server'
+import { findRoleByUserId } from "../repositories/roles-repository";
+import { createUser, findUserByEmail } from "../repositories/users-repository";
+import { CreateUserDto } from "../modules/auth/dtos/create-user-dto";
+import { LoginDto } from "../modules/auth/schemas/login-schema";
 import bcrypt from 'bcryptjs'
+import { cookies } from "next/headers";
+import { generateToken } from "./jwt-service";
 
 export async function login({ email, password }: LoginDto) {
     const user = await findUserByEmail(email)
@@ -35,7 +37,6 @@ export async function login({ email, password }: LoginDto) {
 }
 
 export async function register({ name, email, password, clinicId }: CreateUserDto) {
-
     const user = await createUser({
         clinicId,
         email,
@@ -47,4 +48,10 @@ export async function register({ name, email, password, clinicId }: CreateUserDt
         success: true,
         data: user
     }
+}
+
+export async function logout(){
+    const cookieStore = await cookies()
+
+    cookieStore.delete('access_token')
 }

@@ -12,12 +12,14 @@ import { registerClinicAction } from "../actions/register-clinic-action";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
+const items = [
+  { label: 'RS', value: 'Rio Grande do Sul' },
+  { label: 'SP', value: 'São Paulo' },
+  { label: 'RJ', value: 'Rio de Janeiro' }
+]
+
 export default function RegisterClinicPageContent() {
-  const items = [
-    { label: 'RS', value: 'Rio Grande do Sul' },
-    { label: 'SP', value: 'São Paulo' },
-    { label: 'RJ', value: 'Rio de Janeiro' }
-  ]
+
   const [uf, setUf] = useState('')
   const router = useRouter();
 
@@ -29,7 +31,7 @@ export default function RegisterClinicPageContent() {
   useEffect(() => {
     if (state.success) {
       router.replace('/review-clinic-registration')
-    } else if (state.message){
+    } else if (state.message) {
       toast(state.message)
     }
   }, [state, router])

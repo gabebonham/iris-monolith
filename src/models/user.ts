@@ -1,4 +1,4 @@
-export interface User {
+export interface UserModel {
     id: string
     clinicId: string
     name: string

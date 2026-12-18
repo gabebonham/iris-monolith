@@ -3,9 +3,9 @@ import { cookies } from "next/headers";
 import { jwtDecrypt } from "jose";
 import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
 import { createUserRole } from "@/src/repositories/roles-repository";
-import { getRoleByCode } from "@/src/services/role-service";
+import { getRoleByCode } from "@/src/services/roles-service";
 import { createHash } from 'node:crypto'
-import { register } from "../../auth/services/auth-service";
+import { register } from "../../../services/auth-service";
 import { postClinic } from "../services/clinic-service";
 
 const secret = process.env.JWT_SECRET

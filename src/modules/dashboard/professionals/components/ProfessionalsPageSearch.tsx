@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Search } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area"
 import ProfessionalCardComponent from "./ProfessionalCardComponent";
+import { getProfessionals } from "@/src/services/professionals-service";
 
 const items = [
     { label: "Todos status", value: null },
@@ -31,7 +32,8 @@ export function SelectStatus() {
     )
 }
 
-export default function ProfessionalsPageSearch() {
+export default async function ProfessionalsPageSearch() {
+    const professionals = await getProfessionals()
     return (
         <div className="space-y-4">
             <div className="space-y-2">
@@ -47,31 +49,12 @@ export default function ProfessionalsPageSearch() {
             </div>
             <div className="">
                 <ScrollArea className="rounded-xl">
-                    <div className="px-4 w-full gap-4 h-96 rounded-xl space-y-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
-                        <div className="w-full flex justify-center">
-                            <ProfessionalCardComponent />
-                        </div>
+                    <div className="px-4 w-full py-2 gap-4 h-96 rounded-xl space-y-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+                        {professionals?.map(professional => (
+                            <div className="w-full flex justify-center">
+                                <ProfessionalCardComponent professional={professional}/>
+                            </div>
+                        ))}
                     </div>
                 </ScrollArea>
             </div>

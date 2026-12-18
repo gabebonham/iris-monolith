@@ -1,8 +1,8 @@
+import { CLINIC_MOCK } from "@/src/mocks/clinic-mock";
 import ProfessionalsPageContent from "@/src/modules/dashboard/professionals/ProfessionalsPageContent";
-import { getClinic } from "@/src/modules/dashboard/services/clinics-service";
 
 export default async function DashboardProfessionalsPage() {
-    const clinic = await getClinic('123')
+    const clinic = CLINIC_MOCK
     return (
         <ProfessionalsPageContent city={clinic.city} clinicName={clinic.name}/>
     )

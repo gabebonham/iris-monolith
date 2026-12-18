@@ -53,7 +53,7 @@ CREATE TABLE clinics (
 CREATE TABLE users (
     id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     clinic_id       uuid NOT NULL REFERENCES clinics(id),
-    full_name       text NOT NULL,
+    name            text NOT NULL,
     email           text NOT NULL,
     phone           text,
     password_hash   text NOT NULL,
@@ -115,6 +115,8 @@ CREATE TABLE professional_types (
     name                        text NOT NULL,
     requires_council_registration boolean NOT NULL DEFAULT false,
     council_name                text,  -- COREN, CREFITO, CRM...
+    created_at                  timestamptz NOT NULL DEFAULT now(),
+    updated_at                  timestamptz NOT NULL DEFAULT now(),
     UNIQUE (clinic_id, code),
     CHECK (NOT requires_council_registration OR council_name IS NOT NULL)
 );
@@ -570,3 +572,60 @@ VALUES
     ('patient',        'Paciente',             true),
     ('patient_family', 'Familiar do paciente', true)
 ON CONFLICT (code) DO NOTHING;
+
+WITH new_clinic AS (
+    INSERT INTO clinics (name, city, uf, email, document_number)
+    VALUES (
+        'Clínica Vida Home Care',
+        'Porto Alegre',
+        'RS',
+        'contato@gmail.com',
+        '12345678000190'
+    )
+    RETURNING id
+),
+new_user AS (
+    INSERT INTO users (clinic_id, name, email, phone, password_hash)
+    SELECT
+        nc.id,
+        'Gabriel Admin',
+        'gabriel@gmail.com',
+        '51999999999',
+        '$2b$12$5MC5uiUkrzV7XYpH1iKNzuI6qtOBL9G2RM/ldOKk2O7dZOgXSSOs6'
+    FROM new_clinic nc
+    RETURNING id
+)
+INSERT INTO user_roles (user_id, role_id)
+SELECT nu.id, r.id
+FROM new_user nu
+JOIN roles r ON r.code = 'admin';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+WITH c AS (
+    SELECT id FROM clinics LIMIT 1
+)
+INSERT INTO professional_types (clinic_id, code, name, requires_council_registration, council_name)
+SELECT c.id, v.code, v.name, v.requires_council_registration, v.council_name
+FROM c
+CROSS JOIN (VALUES
+    ('NURSE',          'Enfermeiro(a)',           true,  'COREN'),
+    ('NURSING_TECH',   'Técnico(a) de Enfermagem', true,  'COREN'),
+    ('PHYSIO',         'Fisioterapeuta',          true,  'CREFITO'),
+    ('DOCTOR',         'Médico(a)',               true,  'CRM'),
+    ('CAREGIVER',      'Cuidador(a) de Idosos',   false, NULL)
+) AS v(code, name, requires_council_registration, council_name);

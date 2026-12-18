@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers'
 import { loginSchema } from '../schemas/login-schema'
-import { login } from '../services/auth-service'
+import { login } from '../../../services/auth-service'
 
 export async function loginAction(
     prevState: { success: boolean; error?: string },
